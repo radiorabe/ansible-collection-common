@@ -1,6 +1,11 @@
 ---
 # tasks file for radiorabe.common.rabe_backup
 
+- name: Install required packages
+  ansible.builtin.package:
+    name: rsync
+    state: present
+
 - name: Create specified backup user
   ansible.builtin.user:
     name: "{{ rabe_backup_ssh_user }}"
