@@ -1,6 +1,6 @@
 # Ansible Role - radiorabe.common.download_files
 
-Download a file using [`ansible.builtin.get_url`](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/get_url_module.html).
+Download files using [`ansible.builtin.get_url`](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/get_url_module.html).
 
 ## Requirements
 
@@ -10,9 +10,10 @@ None
 
 | Variable | Default | Description |
 | -------- | ------- | ----------- |
-| `download_files_url` | `https://rabe.ch/wp-content/uploads/2016/07/favicon.ico` | URL of file to be downloaded. |
-| `download_files_destination` | `/tmp/` | Downloaded file detination path on remote host. |
-| `download_files_locally` | `false` | Download file to Ansible host (127.0.0.1) instead of remote host. |
+| `download_files_list` | `[]` | Files to download. Each item is passed to `ansible.builtin.get_url` and needs at least a `url`. Any other module argument (`dest`, `mode`, `checksum`, ...) may be set per item. Don't pass any unsafe input! |
+| `download_files_destination` | `/tmp/` | Default destination path for items without `dest`. |
+| `download_files_mode` | `"0644"` | Default file mode for items without `mode`. |
+| `download_files_locally` | `false` | Download files to Ansible host (127.0.0.1) instead of remote host. |
 
 ## Dependencies
 
@@ -23,9 +24,13 @@ None
 ```yaml
 - hosts: all
   roles:
-    - download_files
+    - role: radiorabe.common.download_files
       vars:
-        download_files_url: https://rabe.ch/wp-content/uploads/2016/07/favicon.ico
+        download_files_list:
+          - url: https://raw.githubusercontent.com/radiorabe/ansible-collection-common/main/LICENSE
+          - url: https://raw.githubusercontent.com/radiorabe/ansible-collection-common/main/LICENSE
+            dest: /tmp/LICENSE-copy
+            mode: "0600"
         download_files_destination: /tmp/
         download_files_locally: false
 ```

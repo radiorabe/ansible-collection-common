@@ -1,8 +1,13 @@
 ---
 # tasks file for download_files
-- name: Download file {{ 'locally' if download_files_locally }}
-  ansible.builtin.get_url:
-    url: "{{ download_files_url }}"
-    dest: "{{ download_files_destination }}"
-    mode: "{{ download_files_mode }}"
+- name: Download files {{ 'locally' if download_files_locally }}
+  ansible.builtin.get_url: "{{ _download_files_defaults | combine(download_files_item) }}" # noqa: args risky-file-permissions
+  vars:
+    _download_files_defaults:
+      dest: "{{ download_files_destination }}"
+      mode: "{{ download_files_mode }}"
   delegate_to: "{{ '127.0.0.1' if download_files_locally else omit }}"
+  loop: "{{ download_files_list }}"
+  loop_control:
+    loop_var: download_files_item
+    label: "{{ download_files_item.url }}"

@@ -3,4 +3,10 @@
   hosts: localhost
   remote_user: root
   roles:
-    - download_files
+    - role: download_files
+      vars:
+        download_files_list:
+          - url: https://raw.githubusercontent.com/radiorabe/ansible-collection-common/main/LICENSE
+          - url: https://raw.githubusercontent.com/radiorabe/ansible-collection-common/main/LICENSE
+            dest: /tmp/LICENSE-copy
+            mode: "0600"
